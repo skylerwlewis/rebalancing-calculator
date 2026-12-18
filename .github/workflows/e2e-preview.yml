@@ -16,7 +16,7 @@ jobs:
         startsWith(github.event.check_run.name, 'Workers Builds:')) ||
       (github.event_name == 'pull_request' &&
         github.event.pull_request.head.repo.full_name == github.repository)
-    uses: skylerwlewis/test-actions/.github/workflows/find-preview-for-check-run.yml@v1
+    uses: skylerwlewis/test-actions/.github/workflows/find-preview-for-check-run.yml@1efbd0994aba889e041acbc1c7bf2f2c01af4049
     with:
       worker-name: rebalancing-calculator
       preview-subdomain: team-skyler
