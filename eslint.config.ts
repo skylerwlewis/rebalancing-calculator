@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint'
 import react from 'eslint-plugin-react'
 
 export default defineConfig(
-  { ignores: ['build', 'public', '.cache', 'playwright-report', 'test-results', 'src/gatsby-types.d.ts'] },
+  { ignores: ['build', '.cloudflare', 'public', '.cache', 'playwright-report', 'test-results', 'src/gatsby-types.d.ts'] },
   {
     extends: [
       js.configs.recommended,

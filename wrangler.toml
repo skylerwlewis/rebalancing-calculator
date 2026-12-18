@@ -1,9 +1,0 @@
-name = "rebalancing-calculator"
-compatibility_date = "2026-04-08"
-compatibility_flags = ["nodejs_compat"]
-
-[observability]
-enabled = true
-
-[assets]
-not_found_handling = "single-page-application"
