@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "cf dev",
+    "build": "tsc -b && cf build --mode production",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest",
     "test:e2e": "playwright test",
-    "deploy": "npm run build && wrangler deploy",
-    "preview": "npm run build && wrangler dev"
+    "deploy": "cf deploy",
+    "preview": "cf dev"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
@@ -29,7 +29,7 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.1",
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -39,6 +39,7 @@
     "@types/react": "^18.3.10",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.1.0",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -53,6 +54,6 @@
     "wrangler": "^4.169.1"
   },
   "engines": {
-    "node": "^24.13.1"
+    "node": "^24.22.0"
   }
 }

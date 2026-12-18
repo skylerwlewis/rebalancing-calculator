@@ -27,8 +27,8 @@ npm test                # Vitest unit tests (watch mode in a terminal; add `-- -
 npm run test:e2e        # Playwright e2e tests (auto-starts the Vite dev server on :5174 if needed)
 npm run build           # tsc -b + Vite build → ./build/
 npm run dev             # Vite dev server with hot reload
-npm run deploy          # Build + wrangler deploy (production)
-npm run preview         # Build + wrangler dev (local Worker preview)
+npm run deploy          # cf deploy (production)
+npm run preview         # cf dev (local Worker preview)
 ```
 
 After any code change, run `npm run typecheck` and `npm run lint` before committing.
@@ -78,11 +78,11 @@ Reviewing accumulated `ignore` entries to see whether blockers have cleared is a
 
 ### Single-Page App Only
 
-This is a client-only React single-page app built by Vite — there are no Cloudflare Worker functions or backend routes. `@cloudflare/vite-plugin` writes `build/wrangler.json` during `npm run build`, and `wrangler.toml` serves the build as static assets with `not_found_handling = "single-page-application"`, so client-side routes fall back to `index.html`.
+This is a client-only React single-page app built by Vite — there are no Cloudflare Worker functions or backend routes. `@cloudflare/vite-plugin` reads `cloudflare.config.ts` and writes `.cloudflare/output/v1`; static assets use `not_found_handling: "single-page-application"`, so client-side routes fall back to `index.html`.
 
 ### Deployment
 
-One Cloudflare Workers project (`rebalancing-calculator`) deploys from the `main` branch via `wrangler deploy`. Cloudflare provides a per-commit preview URL for every deployment; the `e2e-preview.yml` workflow runs Playwright against it via the `BASE_URL` env var.
+One Cloudflare Workers project (`rebalancing-calculator`) deploys from the `main` branch via `cf deploy`. Cloudflare provides a per-commit preview URL for every deployment; the `e2e-preview.yml` workflow runs Playwright against it via the `BASE_URL` env var.
 
 ### State and URL Sharing
 
@@ -200,7 +200,7 @@ Both workflows are thin callers of reusable workflows in [`skylerwlewis/test-act
 ## Other Things to Know
 
 - **No global state library** — Input and calculated state live in React Context providers (see *State and URL Sharing*). No Redux.
-- **Node version** — Node 24 required (`engines.node: "^24.13.1"` in `package.json`).
+- **Node version** — Node 24 required (`engines.node: "^24.22.0"` in `package.json`).
 - **Use npm 12 for any command that writes `package-lock.json`** (`npm install`, `npm uninstall`, and the `npm install` step of `dependabot-verify.sh`). Dependabot writes the lockfile with a newer npm that records `libc` fields, and every Node 24 release bundles npm 11, which drops them all (dozens of lines of unrelated churn). Check with `npm -v`; if it prints 11, run `npx -y npm@12 install …` instead. npm 12 needs Node 24.15.0 or later, so on the pinned Node 24.13.1 it warns `EBADENGINE` but still writes a correct lockfile. `npm ci` doesn't write the lockfile, so CI isn't affected.
 - **Files kept in sync with other repos** — These files are byte-identical copies of the same files in other repos that use this tooling: `scripts/dependabot-triage.sh`, `scripts/dependabot-verify.sh`, `scripts/lib/*.ts`, `scripts/package.json`, `scripts/tsconfig.json`, `.github/skills/dependabot-fix/SKILL.md`, `eslint.config.ts`, and `e2e/tsconfig.json`. The first block of `.github/dependabot.yml` (through the shared `eslint` / `typescript` holds) is shared too. Change every copy together, never just one.
 
@@ -214,6 +214,6 @@ Every change must cascade immediately to all related files. Drift is never accep
 
 Run these when relevant, not on a calendar:
 - **`npm audit`** — run after any `npm install` or dependency change. Fix high/critical before merging.
-- **`wrangler.toml` `compatibility_date`** — update when deploying significant Worker changes or when Cloudflare flags deprecations. Keep within the last year.
+- **`cloudflare.config.ts` `compatibilityDate`** — update when deploying significant Worker changes or when Cloudflare flags deprecations. Keep within the last year.
 - **`engines.node`** — update when the dev environment upgrades Node. Must match `^` the actual version in use.
 - **Playwright browsers** — run `npx playwright install chromium` after any Playwright version bump.
