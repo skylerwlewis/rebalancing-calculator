@@ -200,8 +200,8 @@ Both workflows are thin callers of reusable workflows in [`skylerwlewis/test-act
 ## Other Things to Know
 
 - **No global state library** — Input and calculated state live in React Context providers (see *State and URL Sharing*). No Redux.
-- **Node version** — Node 24 required (`engines.node: "^24.22.0"` in `package.json`).
-- **Use npm 12 for any command that writes `package-lock.json`** (`npm install`, `npm uninstall`, and the `npm install` step of `dependabot-verify.sh`). Dependabot writes the lockfile with a newer npm that records `libc` fields, and every Node 24 release bundles npm 11, which drops them all (dozens of lines of unrelated churn). Check with `npm -v`; if it prints 11, run `npx -y npm@12 install …` instead. npm 12 needs Node 24.15.0 or later, so on the pinned Node 24.13.1 it warns `EBADENGINE` but still writes a correct lockfile. `npm ci` doesn't write the lockfile, so CI isn't affected.
+- **Node version** — Node 24 required. The exact version is pinned in three files that must always match; see *Dependencies & infrastructure*.
+- **Use npm 12 for any command that writes `package-lock.json`** (`npm install`, `npm uninstall`, and the `npm install` step of `dependabot-verify.sh`). Dependabot writes the lockfile with a newer npm that records `libc` fields, and every Node 24 release bundles npm 11, which drops them all (dozens of lines of unrelated churn). Check with `npm -v`; if it prints 11, run `npx -y npm@12 install …` instead. npm 12 needs Node 24.15.0 or later, so on Node older than 24.15.0 it warns `EBADENGINE` but still writes a correct lockfile. `npm ci` doesn't write the lockfile, so CI isn't affected.
 - **Files kept in sync with other repos** — These files are byte-identical copies of the same files in other repos that use this tooling: `scripts/dependabot-triage.sh`, `scripts/dependabot-verify.sh`, `scripts/lib/*.ts`, `scripts/package.json`, `scripts/tsconfig.json`, `.github/skills/dependabot-fix/SKILL.md`, `eslint.config.ts`, and `e2e/tsconfig.json`. The first block of `.github/dependabot.yml` (through the shared `eslint` / `typescript` holds) is shared too. Change every copy together, never just one.
 
 ---
@@ -215,5 +215,5 @@ Every change must cascade immediately to all related files. Drift is never accep
 Run these when relevant, not on a calendar:
 - **`npm audit`** — run after any `npm install` or dependency change. Fix high/critical before merging.
 - **`cloudflare.config.ts` `compatibilityDate`** — update when deploying significant Worker changes or when Cloudflare flags deprecations. Keep within the last year.
-- **`engines.node`** — update when the dev environment upgrades Node. Must match `^` the actual version in use.
+- **Node version** — one `X.Y.Z` in three files: `engines.node` (`^X.Y.Z`) in `package.json`, `.node-version` (`X.Y.Z`), and `.nvmrc` (`vX.Y.Z`). Change all three together when the dev environment upgrades Node; `engines.node` must match `^` the actual version in use. Don't write the patch version in prose (point to `.node-version`). After a change, `grep -rn "<old X.Y.Z>" . --exclude-dir=node_modules --exclude-dir=.git --exclude=package-lock.json` must return nothing.
 - **Playwright browsers** — run `npx playwright install chromium` after any Playwright version bump.
