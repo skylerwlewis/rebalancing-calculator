@@ -6,7 +6,9 @@ Guidelines for AI agents working in this repo. Focus on non-obvious conventions 
 
 **Document only what exists in the current branch.** Do not mention features from unmerged branches in `AGENTS.md`, prompts, or docs; record them in that branch's own copy so each branch stays accurate and merges stay clean. Anything a future agent or contributor needs to know — conventions, preferences, decisions, gotchas — belongs in the repo's agent files, not in agent memory or chat.
 
-**Agent files describe the present.** State what is true now; don't record when it was verified, captured, refreshed, or observed (no "verified May 2026", "as of August 2026"). If it was verified, it is simply stated. If it stops being true, edit or remove it. Keep a date only when it is part of the fact itself or a future trigger (for example, a deadline for removing a fallback).
+**Be terse, in agent files and in replies.** Agent-facing files (`AGENTS.md`, `docs/`, prompts, skills) cost tokens on every load: state each fact once, drop filler and restated rationale, keep every detail needed to act. Terse, not lossy.
+
+**Agent files describe the present.** State what is true now; don't record when it was verified, captured, refreshed, or observed (no "verified May 2026", "as of August 2026"). If it was verified, it is simply stated. If it stops being true, edit or remove it. Keep a date only when it is part of the fact itself or a future trigger (for example, a deadline for removing a fallback). Decisions are the same: state the decision as the rule, apply it to every file it touches in the same change, and don't date it or note that it was made.
 
 ---
 
