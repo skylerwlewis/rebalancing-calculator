@@ -43,7 +43,7 @@ Work only on what is actually blocking. A `minor`/`patch` bump is presumed fine;
 To hold back a dependency:
 
 1. Restore its range in `package.json` to the `from` value in the triage table.
-2. Add an `ignore` entry to `.github/dependabot.yml` so it stops re-breaking the weekly group PR. Every entry needs a comment stating the blocker and the condition that clears it:
+2. Add an `ignore` entry to `.github/dependabot.yml` so it stops re-breaking the group PR. Every entry needs a comment stating the blocker and the condition that clears it:
 
    ```yaml
    ignore:
