@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "daily"
     groups:
       # `applies-to` defaults to `version-updates`, so without the second group
       # below Dependabot raises security-update PRs one-per-dependency,

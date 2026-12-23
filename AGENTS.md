@@ -39,7 +39,7 @@ After any code change, run `npm run typecheck` and `npm run lint` before committ
 
 ## Dependency Updates (Dependabot)
 
-`.github/dependabot.yml` groups **every** npm update into a single weekly PR (`patterns: ["*"]`). This is deliberate — CI concurrency is scarce, and one PR means one CI run. The tradeoff is that a single incompatible major blocks every other update in the group, so grouped PRs fail more often than individual ones.
+`.github/dependabot.yml` groups **every** npm update into a single PR, checked daily (`patterns: ["*"]`). This is deliberate — CI concurrency is scarce, and one PR means one CI run. The tradeoff is that a single incompatible major blocks every other update in the group, so grouped PRs fail more often than individual ones.
 
 ### Two groups, not one
 
